@@ -136,8 +136,8 @@ class DFAAnalyzer {
                     isEquivalent: false,
                     counterexample: path === "" ? "λ (Boş Kelime)" : path,
                     reason: isAccept1 
-                        ? `"${path}" dizisini DFA-1 kabul ederken, DFA-2 reddediyor.` 
-                        : `"${path}" dizisini DFA-1 reddederken, DFA-2 kabul ediyor.`,
+                        ? `${currentWord} dizisini DFA-1 kabul ederken, DFA-2 reddediyor.` 
+                        : `${currentWord} dizisini DFA-1 reddederken, DFA-2 kabul ediyor.`,
                     steps
                 };
             }

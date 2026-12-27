@@ -55,7 +55,13 @@ function readJSONFile(file) {
         const reader = new FileReader();
         reader.onload = (e) => {
             try {
-                resolve(JSON.parse(e.target.result));
+                const dfa = JSON.parse(e.target.result);
+                // İsimler sayfaya HTML olarak yazılıyor, bu karakterler kod çalıştırabilir.
+                if (/[<>&]/.test(JSON.stringify(dfa))) {
+                    reject("Durum ve sembol adlarında bu üç karakter kullanılamaz: &lt; &gt; &amp;");
+                    return;
+                }
+                resolve(dfa);
             } catch (error) {
                 reject("Dosya okunamadı veya JSON formatı tamamen hatalı.");
             }

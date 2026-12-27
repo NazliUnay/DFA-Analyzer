@@ -1,12 +1,14 @@
 {
-  "name": "otomata_odev",
+  "name": "dfa-analyzer",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "description": "Compares two DFAs: intersection and equivalence, with a shortest example word",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "http-server . -p 3000 -c-1 -o /public/",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
 }
